@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SEL 487E DIFF TEST</title>
+    <style>
+        h2 {
+            color: #43A5BE;
+            text-align: center;
+        }
+        h4 {
+            color: #1a77ca;
+            text-align: center;
+        }
+        label {
+            color: black;
+            font-size: 16px;
+            margin-right: 15px;
+        }
+        input {
+            width: 35px;
+            margin-right: 6px;
+            margin-bottom: 4px;
+        }
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: auto;
+        }
+        form {
+            background-color: #6baec4;
+            padding: 20px;
+            border-radius: 23px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        input[type="submit"] {
+            width: auto;
+            padding: 5px 20px;
+            font-size: 16px;
+            background-color: #43A5BE;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background-color: #3694a5;
+        }
+    </style>
+</head>
+<body>
+    <h2>SEL 487E DIFF TEST</h2>
+    <form onsubmit="return calc()">
+        <label>MVA</label>
+        <input type="text" id="n1" /><br/><br/>
+        <label>O87P</label>
+        <input type="text" id="n10" />
+        <label>U87P</label>
+        <input type="text" id="n15" />
+        <label>QP87</label>
+        <input type="text" id="n47" /><br /><br />
+        
+        <label>VTERMS</label>
+        <input type="text" id="n2" />
+        <label>VTERMT</label>
+        <input type="text" id="n3" /><br /><br />
+        
+        <label>CTRS</label>
+        <input type="text" id="n4" />
+        <label>CTRT</label>
+        <input type="text" id="n5" /><br /><br />
+        
+        <label>CTCONS</label>
+        <select id="n6">
+            <option>CT CONNECTION</option>
+            <option value="Y">Y</option>
+            <option value="D">D</option>
+        </select><br/><br/>
+        
+        <label>CTCONT</label>
+        <select id="n7">
+            <option>CT CONNECTION</option>
+            <option value="Y">Y</option>
+            <option value="D">D</option>
+        </select><br/><br/>
+        
+        <label>TSCTC</label>
+        <select id="n8">
+            <option>victor group</option>
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>      
+            <option value="8">8</option>
+            <option value="9">9</option>
+            <option value="10">10</option>
+            <option value="11">11</option>
+            <option value="12">12</option>
+        </select><br/><br/>
+        
+        <label>TTCTC</label>
+        <select id="n9">
+            <option>victor group</option>
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>      
+            <option value="8">8</option>
+            <option value="9">9</option>
+            <option value="10">10</option>
+            <option value="11">11</option>
+            <option value="12">12</option>
+        </select><br/><br/>
+        
+        <input type="submit" value="TEST" /><br /><br />
+        
+        <label>TAPS</label>
+        <input type="text" id="s3" readonly /><br /><br />
+        <label>TAPT</label>
+        <input type="text" id="s4" readonly /><br />
+        
+        <label>SELECT</label>
+        <select id="n16">
+            <option>TRANSFOMER TEST</option>
+            <option value="0">Neg.sequence high</option>
+           <option value="1">Neg.sequence low</option>
+            <option value="2">Idiff>high</option>
+            <option value="3">Idiff>> high</option>
+            <option value="4">Idiff>low</option>
+            <option value="5">Idiff>>low</option>
+        </select><br/><br/>
+
+        <label>single phase</label>
+        <input type="text" id="s1" readonly />
+        <label>two phase</label>
+        <input type="text" id="s2" readonly />
+        <label> three phase</label>
+        <input type="text" id="s5" readonly />
+    </form>
+
+    <script>
+        function calc() {
+            // Get input values
+            var n1 = parseFloat(document.getElementById("n1").value);
+            var n2 = parseFloat(document.getElementById("n2").value);
+            var n3 = parseFloat(document.getElementById("n3").value);
+            var n4 = parseFloat(document.getElementById("n4").value);
+            var n5 = parseFloat(document.getElementById("n5").value);
+            var n6 = document.getElementById("n6").value;
+            var n7 = document.getElementById("n7").value;
+            var n8 = parseFloat(document.getElementById("n8").value) || 0;
+            var n9 = parseFloat(document.getElementById("n9").value) || 0;
+            var n10 = parseFloat(document.getElementById("n10").value);
+            var n15 = parseFloat(document.getElementById("n15").value);
+            var n16 = parseInt(document.getElementById("n16").value);
+        var n47 = parseFloat(document.getElementById("n47").value);
+
+            // Validate input values
+            if (isNaN(n1) || isNaN(n2) || isNaN(n3) || isNaN(n4) || isNaN(n5) || isNaN(n10) || isNaN(n15) || isNaN(n47)) {
+                alert("Please enter valid numbers in all fields.");
+                return false;
+            }
+
+            var C1 = (n6 === "Y") ? 1 : Math.sqrt(3);
+            var C2 = (n7 === "Y") ? 1 : Math.sqrt(3);
+
+            // Determine multipliers for n11 and n13 based on n8 and n9
+            var n11 = getMultiplier(n8);
+            var n13 = getMultiplier(n9);
+
+            // Calculate TAPA and TAPB
+            var TAPA = ((n1 * 1e6) / (Math.sqrt(3) * n2 * 1e3 * n4)) * C1;
+            var TAPB = ((n1 * 1e6) / (Math.sqrt(3) * n3 * 1e3 * n5)) * C2;
+
+            // Calculate results for different cases
+            var r1 = TAPA * n10 * n11;
+            var r2 = TAPA * n10;
+            var r11 = TAPA * n10;
+            var r3 = TAPB * n10 * n13;
+            var r4 = TAPB * n10;
+            var r12 = TAPB * n10;
+            var r5 = TAPA * n15 * n11;
+            var r6 = TAPA * n15;
+            var r13 = TAPA * n15;
+            var r7 = TAPB * n15 * n13;
+            var r8 = TAPB * n15;
+            var r14 = TAPB * n15;
+            var r9 = TAPA;
+            var r10 = TAPB;
+            var r20= TAPA* n47;
+            var r21= (TAPA* n47)/Math.sqrt(3);
+            var r22= (TAPA* n47)/3;
+            var r23= TAPB* n47;
+            var r24= (TAPB* n47)/Math.sqrt(3);
+            var r25= (TAPB* n47)/3;
+
+            // Handle vector group conditions
+            if (n16 === 0) {
+                document.getElementById("s1").value = r20.toFixed(3);
+                document.getElementById("s2").value = r21.toFixed(3);
+                document.getElementById("s5").value = r22.toFixed(3);
+            } else if (n16 === 1) {
+                document.getElementById("s1").value = r23.toFixed(3);
+                document.getElementById("s2").value = r24.toFixed(3);
+                document.getElementById("s5").value = r25.toFixed(3);
+            } else if (n16 === 2) {
+                document.getElementById("s1").value = r1.toFixed(3);
+                document.getElementById("s2").value = r2.toFixed(3);
+                document.getElementById("s5").value = r11.toFixed(3);
+            } else if (n16 === 3) {
+                document.getElementById("s1").value = r5.toFixed(3);
+                document.getElementById("s2").value = r6.toFixed(3);
+                document.getElementById("s5").value = r13.toFixed(3);
+            } else if (n16 === 4) {
+                document.getElementById("s1").value = r3.toFixed(3);
+                document.getElementById("s2").value = r4.toFixed(3);
+                document.getElementById("s5").value = r12.toFixed(3);
+            } else if (n16 === 5) {
+                document.getElementById("s1").value = r7.toFixed(3);
+                document.getElementById("s2").value = r8.toFixed(3);
+                document.getElementById("s5").value = r14.toFixed(3);
+            }
+
+            document.getElementById("s3").value = r9.toFixed(2);
+            document.getElementById("s4").value = r10.toFixed(2);
+
+            return false;
+        }
+
+        // Helper function to determine multiplier
+        function getMultiplier(value) {
+            if ([0].includes(value)) {
+                return 1;
+            } else if ([1, 3, 5, 7, 9, 11].includes(value)) {
+                return Math.sqrt(3);
+            } else if ([2, 4, 8, 10].includes(value)) {
+                return 3;
+            } else if ([6, 12].includes(value)) {
+                return 1.5;
+            } else {
+                return 1;
+            }
+        }
+    </script>
+</body>
+</html>ody>
+</html>
